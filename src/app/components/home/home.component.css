@@ -1,0 +1,52 @@
+.icon-blue { color: #0d6efd; }
+.icon-purple { color: #6f42c1; }
+.icon-green { color: #198754; }
+.icon-orange { color: #fd7e14; }
+.icon-red { color: #dc3545; }
+/* Category Card */
+.card.text-center {
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+  
+  .card.text-center:hover {
+    transform: translateY(-5px);
+    background: #f8f9fa;
+  }
+  
+  /* Icons inside categories */
+  .card.text-center i {
+    display: flex;
+    justify-content: center;
+    margin: auto;
+    background: #f1f3f5;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    align-items: center;
+  }
+  
+  .card.text-center:hover i {
+    background: #0d6efd;
+    color: #fff;
+  }
+/* Courses Card */
+.card {
+    transition: all 0.3s ease;
+    border-radius: 15px;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+  
+  .card img {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    height: 80px;
+    object-fit: cover;
+    
+  }
+    

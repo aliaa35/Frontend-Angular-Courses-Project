@@ -1,0 +1,15 @@
+<!-- Course Details -->
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <img [src]="course.coverImageURL" class="img-fluid" alt="Course Image">
+        </div>
+        <div class="col-md-6">
+            <h2>{{ course.title }}</h2>
+            <p>{{ course.description }}</p>
+            <p>Price: ${{ course.price }}</p>
+            <button class="btn btn-primary">Enroll Now</button>
+            <button class="btn btn-primary" (click)="goToCheckout()">go to checkout</button>
+        </div>
+    </div>
+</div>

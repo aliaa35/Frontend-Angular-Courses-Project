@@ -1,0 +1,15 @@
+<div class="container mt-4" *ngIf="package">
+  <h2>{{ package.name }}</h2>
+  <p>{{ package.description }}</p>
+  <p><strong>Price:</strong> {{ package.price }}$</p>
+
+  <h4>Courses included:</h4>
+  <ul>
+    <li *ngFor="let course of package.courses">
+      {{ course.title }}
+    </li>
+  </ul>
+
+  <button class="btn btn-success">Buy Package</button>
+</div>
+
