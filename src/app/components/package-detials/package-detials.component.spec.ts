@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PackageDatialsComponent } from './package-detials.component';
+import { PackageDetialsComponent } from './package-detials.component';
 
-describe('PackageDatialsComponent', () => {
-  let component: PackageDatialsComponent;
-  let fixture: ComponentFixture<PackageDatialsComponent>;
+describe('PackageDetialsComponent', () => {
+  let component: PackageDetialsComponent;
+  let fixture: ComponentFixture<PackageDetialsComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [PackageDatialsComponent]
+      declarations: [PackageDetialsComponent]
     });
-    fixture = TestBed.createComponent(PackageDatialsComponent);
+    fixture = TestBed.createComponent(PackageDetialsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -42,7 +42,7 @@ export class AuthService {
 
   register(user: User) {
   // لا داعي لجلب token هنا لأنه تسجيل جديد
-  return this.http.post<User>('http://localhost:3000/Users', {
+  return this.http.post<User>('http://localhost:3000/user', {
     name: user.name,
     email: user.email,
     password: user.password,

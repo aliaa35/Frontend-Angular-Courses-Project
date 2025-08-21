@@ -1,27 +1,42 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PackageService } from 'src/app/service/package.service';
 
 @Component({
-  selector: 'app-package-details',
+  selector: 'app-package-detials',
   templateUrl: './package-detials.component.html',
   styleUrls: ['./package-detials.component.css']
 })
-export class PackageDetailsComponent implements OnInit {
-  packageId!: string;
-  package: any;
+export class PackageDetialsComponent implements OnInit {
+
+  packageId: string = '';
+  packageData: any;
+  loading: boolean = true;
 
   constructor(
     private route: ActivatedRoute,
-    private packageService: PackageService
-  ) {}
+    private packageService: PackageService,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
-    this.packageId = this.route.snapshot.paramMap.get('id')!;
-    this.packageService.getPackageById(this.packageId).subscribe((res: any) => {
-      this.package = res;
+    // جلب الـ ID من الرابط
+    this.packageId = this.route.snapshot.paramMap.get('id') || '';
+
+    // جلب بيانات الباكدج
+    this.packageService.getPackageById(this.packageId).subscribe({
+      next: (data) => {
+        this.packageData = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error('Error fetching package details:', err);
+        this.loading = false;
+      }
     });
   }
+
+  goToCourse(id: string) {
+    this.router.navigate(['/course-details', id]);
+  }
 }
-
-

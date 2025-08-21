@@ -1,64 +1,90 @@
-<div class="container mt-5">
-  <div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-      <div class="card shadow-lg p-4">
-        <h2 class="text-center mb-4">Register</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-        <form>
-          <!-- Full Name -->
-          <div class="mb-3">
-            <label class="form-label">Full Name</label>
-            <input type="text" class="form-control" placeholder="Enter your full name">
-          </div>
+  <!-- Name -->
+  <div class="mb-3">
+    <label for="nameInput" class="form-label">Full Name</label>
+    <input type="text" class="form-control" id="nameInput" formControlName="name">
 
-          <!-- Email -->
-          <div class="mb-3">
-            <label class="form-label">Email address</label>
-            <input type="email" class="form-control" placeholder="Enter your email">
-            <div class="form-text">We'll never share your email with anyone else.</div>
-          </div>
-
-          <!-- Password -->
-          <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" class="form-control" placeholder="Enter your password">
-          </div>
-
-          <!-- Phone Number -->
-          <div class="mb-3">
-            <label class="form-label">Phone Number</label>
-            <input type="text" class="form-control" placeholder="Enter your phone number">
-          </div>
-
-          <!-- City -->
-          <div class="mb-3">
-            <label class="form-label">City</label>
-            <input type="text" class="form-control" placeholder="Enter your city">
-          </div>
-
-          <!-- Role -->
-          <div class="mb-3">
-            <label class="form-label">Role</label>
-            <select class="form-select">
-              <option selected disabled>-- Select Role --</option>
-              <option value="student">Student</option>
-              <option value="instructor">Instructor</option>
-              <option value="admin">Admin</option>
-            </select>
-          </div>
-
-          <!-- Submit -->
-          <button type="submit" class="btn btn-success w-100">Register</button>
-
-          <!-- Login link -->
-          <p class="text-center mt-3">
-            Already have an account?
-            <a href="#" class="text-decoration-none">Login</a>
-          </p>
-        </form>
-      </div>
+    <div class="alert alert-danger mt-2" *ngIf="name?.invalid && (name?.dirty || name?.touched)">
+      <small *ngIf="name?.errors?.['required']">Name is required.</small><br>
+      <small *ngIf="name?.errors?.['minlength']">Name must be at least 2 characters.</small><br>
+      <small *ngIf="name?.errors?.['maxlength']">Name must be less than 50 characters.</small><br>
+      <small *ngIf="name?.errors?.['pattern']">
+        Name must contain only Arabic/English letters and single spaces.
+      </small>
     </div>
   </div>
-</div>
+
+  <!-- Email -->
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Email address</label>
+    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+      formControlName="email">
+
+    <div class="alert alert-danger mt-2" *ngIf="email?.invalid && (email?.dirty || email?.touched)">
+      <small *ngIf="email?.errors?.['required']">Email is required.</small><br>
+      <small *ngIf="email?.errors?.['email']">Please enter a valid email.</small><br>
+      <small *ngIf="email?.errors?.['pattern']">Please enter a valid PATTERN.</small><br>
+      <small *ngIf="email?.errors?.['hasUppercase']">Email must be lowercase only.</small>
+    </div>
 
 
+    <div id="emailHelp" class="form-text">
+      We'll never share your email with anyone else.
+    </div>
+  </div>
+
+  
+
+  <!-- Password -->
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" class="form-control" id="exampleInputPassword1" formControlName="password">
+  </div>
+  <div class="alert alert-danger mt-2" *ngIf="password?.invalid && (password?.dirty || password?.touched)">
+    <small *ngIf="password?.errors?.['required']">Password is required.</small><br>
+    <small *ngIf="password?.errors?.['pattern']">
+      Must contain uppercase, lowercase, number, and special character.
+    </small><br>
+    <small *ngIf="password?.errors?.['minlength']">Password must be at least 8 characters.</small>
+  </div>
+
+  <!-- Phone Number -->
+  <div class="mb-3">
+    <label>Phone Number</label>
+    <input type="text" class="form-control" formControlName="phonenumber">
+
+    <div class="alert alert-danger mt-2" *ngIf="phonenumber?.invalid && (phonenumber?.dirty || phonenumber?.touched)">
+      <small *ngIf="phonenumber?.errors?.['required']">Phone number is required.</small><br>
+      <small *ngIf="phonenumber?.errors?.['invalidPhone']">
+        Phone number must be 10–15 digits only.
+      </small>
+    </div>
+  </div>
+
+  <!-- City -->
+  <div class="mb-3">
+    <label>City</label>
+    <input type="text" class="form-control" formControlName="city">
+    <div class="alert alert-danger mt-2" *ngIf="city?.invalid && (city?.dirty || city?.touched)">
+      <small *ngIf="city?.errors?.['required']">City is required.</small><br>
+      <small *ngIf="city?.errors?.['invalidCity']">City name must be at least 3 letters (Arabic or English).</small>
+    </div>
+  </div>
+
+  <!-- Role -->
+  <div class="mb-3">
+    <label>Role</label>
+    <select class="form-control" formControlName="role">
+      <option value="">-- Select Role --</option>
+      <option *ngFor="let r of roles" [value]="r">{{ r | titlecase }}</option>
+    </select>
+    <div class="alert alert-danger mt-2" *ngIf="role?.invalid && (role?.dirty || role?.touched)">
+      <small *ngIf="role?.errors?.['required']">Role is required.</small>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+    Submit
+  </button>
+</form>

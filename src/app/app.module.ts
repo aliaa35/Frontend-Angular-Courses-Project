@@ -8,7 +8,6 @@ import { RegisterComponent } from './components/register/register.component';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PackageListComponent } from './components/package-list/package-list.component';
-import { PackageDetailsComponent } from './components/package-detials/package-detials.component';
 import {HttpClientModule} from '@angular/common/http';
 import { HomeComponent } from './components/home/home.component';
 import { HeaderComponent } from './components/header/header.component';
@@ -20,7 +19,7 @@ import { fas } from '@fortawesome/free-solid-svg-icons';
 import { fab } from '@fortawesome/free-brands-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
 import { CourseFilterPipe } from './components/courses-list/course-filter.pipe';
-
+import { PackageDetialsComponent } from './components/package-detials/package-detials.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +27,7 @@ import { CourseFilterPipe } from './components/courses-list/course-filter.pipe';
     LoginComponent,
     RegisterComponent,
     PackageListComponent,
-    PackageDetailsComponent,
+    PackageDetialsComponent,
     HomeComponent,
     HeaderComponent,
     FooterComponent,

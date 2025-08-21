@@ -1,0 +1,6 @@
+.card-img-top {
+    height: 200px;       /* ارتفاع ثابت */
+    object-fit: cover;   /* يظبط الصورة جوه الكارد */
+    border-bottom: 1px solid #ddd;
+  }
+  
