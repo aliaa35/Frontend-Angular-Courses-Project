@@ -1,0 +1,12 @@
+<div *ngIf="isPackage" class="checkout-card">
+  <img [src]="packageItem?.coverImageURL" ... />
+  <div class="checkout-details">
+    ...
+  </div>
+
+  <div class="checkout-courses" *ngIf="packageItem?.courses?.length">
+    ...
+  </div>
+
+  <button class="btn-buy">Buy Now</button>
+</div>

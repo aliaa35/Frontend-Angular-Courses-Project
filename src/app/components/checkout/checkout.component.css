@@ -1,0 +1,68 @@
+.checkout-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .checkout-card {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    max-width: 800px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    padding: 20px;
+  }
+  
+  .checkout-img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  
+  .checkout-details {
+    flex: 1;
+  }
+  
+  .checkout-price {
+    margin: 15px 0;
+    font-size: 18px;
+  }
+  
+  .old-price {
+    text-decoration: line-through;
+    margin-right: 10px;
+    color: #888;
+  }
+  
+  .final-price {
+    font-weight: bold;
+    color: #2c7;
+  }
+  
+  .discount {
+    margin-left: 10px;
+    color: #e33;
+    font-weight: bold;
+  }
+  
+  .checkout-courses {
+    margin: 15px 0;
+  }
+  
+  .btn-buy {
+    background: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .btn-buy:hover {
+    background: #0056b3;
+  }
+  

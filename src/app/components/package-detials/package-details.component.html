@@ -1,0 +1,30 @@
+<div *ngIf="selectedPackage">
+  <h2>{{ selectedPackage.title }}</h2>
+  <p>{{ selectedPackage.description }}</p>
+  <p><strong>Price:</strong> {{ selectedPackage.price[0] }} $</p>
+
+  <h3>📚 Courses in this package:</h3>
+  <div class="grid">
+    <div class="card" *ngFor="let course of selectedPackage.courses">
+      <img [src]="course.coverImageURL" alt="{{ course.title }}" class="cover" />
+      <div class="content">
+        <h4>{{ course.title }}</h4>
+        <p>{{ course.description }}</p>
+        <p><strong>Level:</strong> {{ course.level }}</p>
+        <p><strong>Duration:</strong> {{ course.estimatedDuration }} hours</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="details-container" *ngIf="selectedPackage">
+  <img [src]="selectedPackage.coverImageURL" alt="{{ selectedPackage.title }}">
+  <h2>{{ selectedPackage.title }}</h2>
+  <p class="description">{{ selectedPackage.description }}</p>
+  <p class="price">السعر: {{ selectedPackage.price }} $</p>
+  <button routerLink="/package-list">⬅ Back</button>
+  <button (click)="checkout()">Checkout</button>
+</div>

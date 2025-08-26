@@ -1,12 +1,8 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component } from '@angular/core';
-import { FormControl } from '@angular/forms';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { User } from 'src/app/models/user';
 import { AuthService } from 'src/app/service/auth.service';
-;
-
+// import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -15,9 +11,10 @@ import { AuthService } from 'src/app/service/auth.service';
 })
 export class LoginComponent {
 
+  errorMessage: string = '';
 
  token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30";
-  emailPattern = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/;
+  emailPattern = /^\w+([\.-]?\w+)@\w+([\.-]?\w+)(\.\w{2,})+$/;
   roles = ['student', 'admin', 'instructor'];
     form: FormGroup;
 
@@ -39,7 +36,8 @@ export class LoginComponent {
   passwordvar: ['', [
         Validators.required,
         Validators.minLength(8),
-        Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).+$/)
+       Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).+$/)
+
       ]]
 
 
@@ -72,49 +70,62 @@ get emailErrors(): string[] {
     get password() { return this.form.get('passwordvar'); }
 
 
+   
 
-onSubmit() {
-  console.log("✅ الفورم اتبعت");
-
-  if (this.form.valid) {
-    console.log("📌 الفورم Valid والبيانات:", this.form.value);
-
-    // تجهيز البيانات للـ API
-    const loginData: any = {
-      email: this.form.value.emailvar,
-      password: this.form.value.passwordvar
-    };
-
-    console.log("🚀 البيانات اللي هتروح للـ API:", loginData);
-
-    // استدعاء API
-    //
-    this.authService.login(loginData).subscribe({
-  next: (res: User) => {
-    console.log('✅ Login success (Mock Mode):', res);
+    ngOnInit() {
+      this.form.valueChanges.subscribe(() => {
+        this.errorMessage = '';
+      });
+    }
     
-
-    this.router.navigate(['/home']);
-  },
-  error: (err: HttpErrorResponse) => {
-    console.error('❌ Login failed:', err);
-  }
-});
-
-
-
-  } else {
-    console.warn("⚠️ الفورم مش Valid. البيانات:", this.form.value);
-  }
-}
-}
-
-
-
-
-
-
-
-
-
-  
+    onSubmit() {
+      console.log("✅ الفورم اتبعت");
+    
+      if (this.form.valid) {
+        console.log("📌 الفورم Valid والبيانات:", this.form.value);
+    
+        // تجهيز البيانات للـ API
+        const loginData: any = {
+          email: this.form.value.emailvar,
+          password: this.form.value.passwordvar
+        };
+    
+        console.log("🚀 البيانات اللي هتروح للـ API:", loginData);
+    
+        // استدعاء API
+        this.authService.login(loginData).subscribe({
+          next: (res: any) => {
+            console.log('✅ Login success (Mock Mode):', res);
+    
+            const decoded = this.authService.decodeToken();
+            console.log('Decoded Payload: ', decoded);
+    
+            const role = decoded?.role;
+            if (role === 'student') {
+              this.router.navigate(['/dash']);
+            } else if (role === 'instructor') {
+              this.router.navigate(['/instructor']);
+            } else if (role === 'admin') {
+              this.router.navigate(['/admin-dashboard']);
+            } else {
+              // fallback لو مفيش role معروف
+              this.router.navigate(['/home']);
+            }
+          },
+          error: (err: any) => {
+            console.error('❌ Login failed:', err);
+    
+            if (err.error?.message) {
+              this.errorMessage = err.error.message;
+            } else {
+              this.errorMessage = "Login failed. Please try again.";
+            }
+          }
+        });
+      } else {
+        console.warn("⚠ الفورم مش Valid. البيانات:", this.form.value);
+        this.errorMessage = "يرجى تعبئة جميع الحقول بشكل صحيح.";
+      }
+    }
+    
+        }

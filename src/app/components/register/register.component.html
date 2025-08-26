@@ -1,90 +1,110 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-4 text-primary fw-bold">
+            <i class="fas fa-user-plus me-2"></i> Register
+          </h3>
 
-  <!-- Name -->
-  <div class="mb-3">
-    <label for="nameInput" class="form-label">Full Name</label>
-    <input type="text" class="form-control" id="nameInput" formControlName="name">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-    <div class="alert alert-danger mt-2" *ngIf="name?.invalid && (name?.dirty || name?.touched)">
-      <small *ngIf="name?.errors?.['required']">Name is required.</small><br>
-      <small *ngIf="name?.errors?.['minlength']">Name must be at least 2 characters.</small><br>
-      <small *ngIf="name?.errors?.['maxlength']">Name must be less than 50 characters.</small><br>
-      <small *ngIf="name?.errors?.['pattern']">
-        Name must contain only Arabic/English letters and single spaces.
-      </small>
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="nameInput" class="form-label">
+                <i class="fas fa-user me-2 text-secondary"></i> Full Name
+              </label>
+              <input type="text" class="form-control" id="nameInput" placeholder="Enter your full name"
+                formControlName="name">
+              <div class="form-text text-danger" *ngIf="name?.invalid && (name?.dirty || name?.touched)">
+                <i class="fas fa-exclamation-circle me-1"></i>
+                <small *ngIf="name?.errors?.['required']">Name is required.</small>
+                <small *ngIf="name?.errors?.['minlength']">At least 2 characters.</small>
+                <small *ngIf="name?.errors?.['maxlength']">Must be less than 50 characters.</small>
+                <small *ngIf="name?.errors?.['pattern']">Only Arabic/English letters allowed.</small>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="emailInput" class="form-label">
+                <i class="fas fa-envelope me-2 text-secondary"></i> Email Address
+              </label>
+              <input type="email" class="form-control" id="emailInput" placeholder="example@email.com"
+                formControlName="email">
+              <div class="form-text text-danger" *ngIf="email?.invalid && (email?.dirty || email?.touched)">
+                <i class="fas fa-exclamation-circle me-1"></i>
+                <small *ngIf="email?.errors?.['required']">Email is required.</small>
+                <small *ngIf="email?.errors?.['email']">Enter a valid email.</small>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="passwordInput" class="form-label">
+                <i class="fas fa-lock me-2 text-secondary"></i> Password
+              </label>
+              <input type="password" class="form-control" id="passwordInput" placeholder="Enter a strong password"
+                formControlName="password">
+              <div class="form-text text-danger" *ngIf="password?.invalid && (password?.dirty || password?.touched)">
+                <i class="fas fa-exclamation-circle me-1"></i>
+                <small *ngIf="password?.errors?.['required']">Password is required.</small>
+                <small *ngIf="password?.errors?.['pattern']">Must contain upper, lower, number, special char.</small>
+                <small *ngIf="password?.errors?.['minlength']">Min 8 characters.</small>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+              <label for="phoneInput" class="form-label">
+                <i class="fas fa-phone me-2 text-secondary"></i> Phone Number
+              </label>
+              <input type="text" class="form-control" id="phoneInput" placeholder="01XXXXXXXXX"
+                formControlName="phonenumber">
+              <div class="form-text text-danger"
+                *ngIf="phonenumber?.invalid && (phonenumber?.dirty || phonenumber?.touched)">
+                <i class="fas fa-exclamation-circle me-1"></i>
+                <small *ngIf="phonenumber?.errors?.['required']">Phone number is required.</small>
+                <small *ngIf="phonenumber?.errors?.['invalidPhone']">Must be 10–15 digits.</small>
+              </div>
+            </div>
+
+            <!-- City -->
+            <div class="mb-3">
+              <label for="cityInput" class="form-label">
+                <i class="fas fa-city me-2 text-secondary"></i> City
+              </label>
+              <input type="text" class="form-control" id="cityInput" placeholder="Enter your city"
+                formControlName="city">
+              <div class="form-text text-danger" *ngIf="city?.invalid && (city?.dirty || city?.touched)">
+                <i class="fas fa-exclamation-circle me-1"></i>
+                <small *ngIf="city?.errors?.['required']">City is required.</small>
+              </div>
+            </div>
+
+            <!-- Role -->
+            <div class="mb-3">
+              <label for="roleSelect" class="form-label">
+                <i class="fas fa-users me-2 text-secondary"></i> Role
+              </label>
+              <select id="roleSelect" class="form-select" formControlName="role">
+                <option value="">-- Select Role --</option>
+                <option *ngFor="let r of roles" [value]="r">{{ r | titlecase }}</option>
+              </select>
+              <div class="form-text text-danger" *ngIf="role?.invalid && (role?.dirty || role?.touched)">
+                <i class="fas fa-exclamation-circle me-1"></i>
+                <small *ngIf="role?.errors?.['required']">Role is required.</small>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold" [disabled]="form.invalid">
+              <i class="fas fa-paper-plane me-2"></i> Register
+            </button>
+
+          </form>
+        </div>
+      </div>
     </div>
   </div>
-
-  <!-- Email -->
-  <div class="mb-3">
-    <label for="exampleInputEmail1" class="form-label">Email address</label>
-    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
-      formControlName="email">
-
-    <div class="alert alert-danger mt-2" *ngIf="email?.invalid && (email?.dirty || email?.touched)">
-      <small *ngIf="email?.errors?.['required']">Email is required.</small><br>
-      <small *ngIf="email?.errors?.['email']">Please enter a valid email.</small><br>
-      <small *ngIf="email?.errors?.['pattern']">Please enter a valid PATTERN.</small><br>
-      <small *ngIf="email?.errors?.['hasUppercase']">Email must be lowercase only.</small>
-    </div>
-
-
-    <div id="emailHelp" class="form-text">
-      We'll never share your email with anyone else.
-    </div>
-  </div>
-
-  
-
-  <!-- Password -->
-  <div class="mb-3">
-    <label for="exampleInputPassword1" class="form-label">Password</label>
-    <input type="password" class="form-control" id="exampleInputPassword1" formControlName="password">
-  </div>
-  <div class="alert alert-danger mt-2" *ngIf="password?.invalid && (password?.dirty || password?.touched)">
-    <small *ngIf="password?.errors?.['required']">Password is required.</small><br>
-    <small *ngIf="password?.errors?.['pattern']">
-      Must contain uppercase, lowercase, number, and special character.
-    </small><br>
-    <small *ngIf="password?.errors?.['minlength']">Password must be at least 8 characters.</small>
-  </div>
-
-  <!-- Phone Number -->
-  <div class="mb-3">
-    <label>Phone Number</label>
-    <input type="text" class="form-control" formControlName="phonenumber">
-
-    <div class="alert alert-danger mt-2" *ngIf="phonenumber?.invalid && (phonenumber?.dirty || phonenumber?.touched)">
-      <small *ngIf="phonenumber?.errors?.['required']">Phone number is required.</small><br>
-      <small *ngIf="phonenumber?.errors?.['invalidPhone']">
-        Phone number must be 10–15 digits only.
-      </small>
-    </div>
-  </div>
-
-  <!-- City -->
-  <div class="mb-3">
-    <label>City</label>
-    <input type="text" class="form-control" formControlName="city">
-    <div class="alert alert-danger mt-2" *ngIf="city?.invalid && (city?.dirty || city?.touched)">
-      <small *ngIf="city?.errors?.['required']">City is required.</small><br>
-      <small *ngIf="city?.errors?.['invalidCity']">City name must be at least 3 letters (Arabic or English).</small>
-    </div>
-  </div>
-
-  <!-- Role -->
-  <div class="mb-3">
-    <label>Role</label>
-    <select class="form-control" formControlName="role">
-      <option value="">-- Select Role --</option>
-      <option *ngFor="let r of roles" [value]="r">{{ r | titlecase }}</option>
-    </select>
-    <div class="alert alert-danger mt-2" *ngIf="role?.invalid && (role?.dirty || role?.touched)">
-      <small *ngIf="role?.errors?.['required']">Role is required.</small>
-    </div>
-  </div>
-
-  <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
-    Submit
-  </button>
-</form>
+</div>

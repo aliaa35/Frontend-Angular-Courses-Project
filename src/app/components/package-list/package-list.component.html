@@ -1,47 +1,13 @@
-<div class="container mt-4">
-
-  <!-- Loading Spinner -->
-  <div *ngIf="loading" class="text-center">
-    <div class="spinner-border text-primary" role="status">
-      <span class="visually-hidden">Loading...</span>
+<div class="packages-grid">
+  <div class="package-card" *ngFor="let pkg of packages">
+    <img [src]="pkg.coverImageURL" alt="{{ pkg.title }}">
+    <div class="package-content">
+      <h3>{{ pkg.title }}</h3>
+      <p>{{ pkg.description }}</p>
+      <p class="price">💲{{ pkg.price[0] }}</p>
+    </div>
+    <div class="package-footer">
+      <button (click)="goToDetails(pkg._id)">عرض التفاصيل</button>
     </div>
   </div>
-
-  <!-- No Packages -->
-  <div *ngIf="!loading && packages.length === 0" class="alert alert-warning text-center">
-    No packages found.
-  </div>
-
-  <!-- Packages List -->
-  <div class="row" *ngIf="!loading && packages.length > 0">
-    <div class="col-md-4 mb-4" *ngFor="let pkg of packages">
-      <div class="card h-100 shadow-sm">
-
-        <!-- صورة الباكدج -->
-        <img 
-          [src]="pkg.imageUrl ? 'http://localhost:3000/' + pkg.imageUrl : 'assets/default-package.jpg'" 
-          alt="{{ pkg.title }}" 
-          class="card-img-top">
-
-        <div class="card-body d-flex flex-column">
-          <h5 class="card-title">{{ pkg.title }}</h5>
-          <p class="card-text">{{ pkg.description }}</p>
-          
-          <ul class="list-group list-group-flush mb-3">
-            <li class="list-group-item" *ngIf="pkg.price.length > 0">
-              <strong>Price:</strong> {{ pkg.price[0] }} USD
-            </li>
-            <li class="list-group-item" *ngIf="pkg.discountPercentage">
-              <strong>Discount:</strong> {{ pkg.discountPercentage }}%
-            </li>
-          </ul>
-
-          <button class="btn btn-primary mt-auto" (click)="getCourseById(pkg._id)">
-            View Details
-          </button>
-        </div>
-      </div>
-    </div>
-  </div> 
 </div>
-

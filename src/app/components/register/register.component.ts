@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component } from '@angular/core';
 import {
   FormBuilder,
@@ -8,8 +7,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-
-
+// import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-register',
@@ -19,8 +17,8 @@ import { AuthService } from 'src/app/service/auth.service';
 export class RegisterComponent {
   token =
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30';
-  emailPattern = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/;
-  NAME_REGEX = /^(?=.{2,50}$)(?!.*\s{2,})(?!.*[-']{2,})(?!.*^[\s'-])(?!.*[\s'-]$)[A-Za-z\u0600-\u06FF\s'-]+$/;
+  emailPattern = /^\w+([\.-]?\w+)@\w+([\.-]?\w+)(\.\w{2,})+$/;
+  NAME_REGEX = /^(?=.{2,50}$)(?!.\s{2,})(?!.[-']{2,})(?!.^[\s'-])(?!.[\s'-]$)[A-Za-z\u0600-\u06FF\s'-]+$/;
   roles = ['student', 'admin', 'instructor'];
   form: FormGroup;
 
@@ -60,9 +58,8 @@ export class RegisterComponent {
         [
           Validators.required,
           Validators.minLength(8),
-          Validators.pattern(
-            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).+$/
-          ),
+          Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).+$/)
+
         ],
       ],
       phonenumber: ['', [Validators.required, this.phoneNumberValidator]],
@@ -141,11 +138,11 @@ onSubmit() {
     console.log('🚀 البيانات اللي هتروح للـ API:', registerData);
 
     this.authService.register(registerData).subscribe({
-      next: (res: HttpErrorResponse) => {
+      next: (res) => {
         console.log('✅ Register success:', res);
         this.router.navigate(['/home']); // تحويل بعد التسجيل
       },
-      error: (err: HttpErrorResponse) => {
+      error: (err) => {
         console.error('❌ Register failed:', err);
 
         // معالجة حالة البريد مستخدم مسبقًا
@@ -158,8 +155,7 @@ onSubmit() {
     });
 
   } else {
-    console.warn('⚠️ الفورم مش Valid. البيانات:', this.form.value);
+    console.warn('⚠ الفورم مش Valid. البيانات:', this.form.value);
   }
 }
 }
-

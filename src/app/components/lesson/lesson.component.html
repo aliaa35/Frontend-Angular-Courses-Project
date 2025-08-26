@@ -1,0 +1,62 @@
+<div class="container mt-4">
+    <div class="row">
+      <!-- قائمة الدروس -->
+      <div class="col-md-4">
+        <ul class="list-group">
+          <li *ngFor="let lesson of courseContent" (click)="selectItem(lesson)"
+            class="list-group-item d-flex align-items-center justify-content-between"
+            [class.active]="selectedItem?._id === lesson._id">
+  
+            <div>
+              <strong>{{lesson.title}}</strong>
+              <small class="text-muted d-block">{{lesson.duration}} min</small>
+            </div>
+  
+            <button *ngIf="lesson.resources?.length" class="btn btn-sm btn-outline-secondary">
+              Resources
+            </button>
+          </li>
+        </ul>
+      </div>
+  
+      <!-- محتوى الدرس -->
+      <div class="col-md-8" *ngIf="selectedItem">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{selectedItem.title}}</h5>
+  
+           
+            <!-- لو الفيديو من يوتيوب -->
+          <div class="ratio ratio-16x9 mb-3"
+          *ngIf="selectedItem.videoURL?.includes('youtube') || selectedItem.videoURL?.includes('youtu.be')">
+          <!-- <iframe [src]="'https://www.youtube.com/embed/' + getYoutubeId(selectedItem.videoURL)" frameborder="0"
+            allowfullscreen>
+          </iframe> -->
+                      <iframe width="889" height="500" [src]="getSafeUrl(selectedItem.videoURL)" title="JavaScript Full Course in 11 Hours [2025] | JavaScript Tutorial for Beginners |  Edureka Live" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+  
+            <!-- لو الفيديو mp4 مباشر -->
+            <video *ngIf="selectedItem.videoURL?.endsWith('.mp4')" class="w-100 rounded shadow mb-3" controls>
+              <source [src]="selectedItem.videoURL" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+  
+            <p>{{selectedItem.content}}</p>
+  
+            <div *ngIf="selectedItem.resources?.length">
+              <h6>Resources:</h6>
+              <ul>
+                <li *ngFor="let res of selectedItem.resources">
+                  <a [href]="res" target="_blank">{{res}}</a>
+                </li>
+              </ul>
+            </div>
+  
+            <div *ngIf="selectedItem.isPreview" class="mt-3">
+              <span class="badge bg-success">Preview</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

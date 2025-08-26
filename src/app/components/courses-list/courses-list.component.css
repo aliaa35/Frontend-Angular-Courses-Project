@@ -1,19 +1,28 @@
-/* Sidebar always on the right */
-.sidebar {
-  border-left: 2px solid #dee2e6;
-  min-height: 100vh;
+.search-box {
+  margin-bottom: 1rem;
 }
 
-/* Course Cards */
-.card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+.search-box input {
+  padding: 0.5rem;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
 }
 
-.card-img-top {
-  height: 180px;
-  object-fit: cover;
+.courses {
+  list-style: none;
+  padding: 0;
+}
+
+.courses li {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+.sidebar-filter {
+  min-height: 100vh; /* ياخد طول الشاشة */
+  position: sticky;
+  top: 0; /* يفضل ثابت عند الاسكرول */
 }

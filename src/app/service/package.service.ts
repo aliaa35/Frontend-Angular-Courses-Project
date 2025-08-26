@@ -7,18 +7,19 @@ import { Observable } from 'rxjs';
 })
 export class PackageService {
   private apiUrl = 'http://localhost:3000/courses/get-packages'; // هنا الباك اند الجديد
-
+  private apiUrl2 = "http://localhost:3000/courses/all-packages";
   constructor(private http: HttpClient) { }
 
   // جلب كل الباكدجات
   getPackages(): Observable<any> {
-    return this.http.get(this.apiUrl);
+    return this.http.get(this.apiUrl2);
   }
 
   // جلب باكدج معين بالـ id (لو محتاجينه)
   getPackageById(id: string): Observable<any> {
-    return this.http.get(`http://localhost:3000/courses/get-packages/${id}`);
+    return this.http.get(`http://localhost:3000/courses/get/${id}`);
   }
+
 }
 
 

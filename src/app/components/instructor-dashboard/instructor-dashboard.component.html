@@ -1,0 +1,49 @@
+<div class="dashboard-container">
+  <!-- Navbar -->
+
+  <!-- Dashboard header -->
+  <header class="dashboard-header">
+    <h1>Welcome back, {{ instructorName }}!</h1>
+    <button class="btn-primary" routerLink="/create-course">+ Create Course</button>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats-container">
+    <div class="stat-card">
+      <h3>Total Courses</h3>
+      <p>{{ courses.length }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Total Students</h3>
+      <p>{{ totalStudents }}</p>
+    </div>
+  </div>
+
+  <!-- My Courses -->
+  <section class="my-courses">
+    <h2>My Courses</h2>
+    <div class="courses-grid">
+      <div *ngFor="let course of courses" class="course-card">
+        <img [src]="course.coverImageURL || 'assets/default-course.png'" alt="{{ course.title }}">
+        <div class="course-info">
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.category }} • {{ course.level }}</p>
+          <button (click)="viewCourse(course._id)">View</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  
+
+
+
+
+
+
+
+
+
+
+  
